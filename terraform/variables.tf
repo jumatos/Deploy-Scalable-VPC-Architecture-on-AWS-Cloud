@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "Project name for resource naming"
   type        = string
-  default     = "DevOps02"
+  default     = "devops-project-02"
 }
 
 variable "environment" {
