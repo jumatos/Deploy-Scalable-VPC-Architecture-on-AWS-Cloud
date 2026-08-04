@@ -29,22 +29,22 @@ variable "app_vpc_cidr" {
   default     = "10.10.0.0/16"
 }
 
-  variable "availability_zones" {
-    description = "Availability zones for subnet distribution"
-    type        = list(string)
-    default     = ["us-east-1a", "us-east-1b"]
-  }
+variable "availability_zones" {
+  description = "Availability zones for subnet distribution"
+  type        = list(string)
+  default     = ["us-east-1a", "us-east-1b"]
+}
 
-  variable "bastion_public_subnets" {
-    description = "Public subnets for the bastion VPC"
-    type        = list(string)
-    default     = ["192.168.1.0/24", "192.168.2.0/24"]
-  }
+variable "bastion_public_subnets" {
+  description = "Public subnets for the bastion VPC"
+  type        = list(string)
+  default     = ["192.168.1.0/24", "192.168.2.0/24"]
+}
 
 
 variable "app_subnets" {
   description = "Subnet CIDRs for application VPC - [public-1a, public-1b, private-1a, private-1b]"
   type        = list(string)
-  default    = ["10.10.1.0/24", "10.10.2.0/24", "10.10.11.0/24", "10.10.12.0/24"]
+  default     = ["10.10.1.0/24", "10.10.2.0/24", "10.10.11.0/24", "10.10.12.0/24"]
 }
 

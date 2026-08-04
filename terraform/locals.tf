@@ -5,6 +5,6 @@ locals {
     ManagedBy   = "Terraform"
   }
 
-      name_prefix = "${var.project_name}-${var.environment}"
+  name_prefix = "${var.project_name}-${var.environment}"
 
 }
