@@ -4,4 +4,7 @@ locals {
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
+
+      name_prefix = "${var.project_name}-${var.environment}"
+
 }
