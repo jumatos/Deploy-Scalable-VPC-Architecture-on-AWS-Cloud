@@ -55,12 +55,22 @@ resource "aws_route_table" "bastion_public" {
     gateway_id = aws_internet_gateway.bastion.id
   }
 
+  route {
+    cidr_block         = var.app_vpc_cidr
+    transit_gateway_id = aws_ec2_transit_gateway.main.id
+  }
+
   tags = merge(
     local.common_tags,
     {
       Name = "${local.name_prefix}-bastion-public-rt"
     }
   )
+
+  depends_on = [
+    aws_ec2_transit_gateway_vpc_attachment.bastion,
+    aws_ec2_transit_gateway_vpc_attachment.app
+  ]
 }
 
 resource "aws_route_table_association" "bastion_public" {
@@ -204,12 +214,22 @@ resource "aws_route_table" "app_private" {
     nat_gateway_id = aws_nat_gateway.app.id
   }
 
+  route {
+    cidr_block         = var.bastion_vpc_cidr
+    transit_gateway_id = aws_ec2_transit_gateway.main.id
+  }
+
   tags = merge(
     local.common_tags,
     {
       Name = "${local.name_prefix}-app-private-rt"
     }
   )
+
+  depends_on = [
+    aws_ec2_transit_gateway_vpc_attachment.bastion,
+    aws_ec2_transit_gateway_vpc_attachment.app
+  ]
 }
 
 
@@ -220,4 +240,3 @@ resource "aws_route_table_association" "app_private" {
   route_table_id = aws_route_table.app_private.id
 
 }
-
