@@ -48,3 +48,28 @@ variable "app_subnets" {
   default     = ["10.10.1.0/24", "10.10.2.0/24", "10.10.11.0/24", "10.10.12.0/24"]
 }
 
+variable "admin_cidr" {
+  description = "IPv4 CIDR allowed to connect to bastion through SSH"
+  type        = string
+  default     = "127.0.0.1/32"
+
+  validation {
+    condition     = can(cidrnetmask(var.admin_cidr))
+    error_message = "admin_cidr must be a valid IPv4 CIDR block"
+  }
+}
+#For AWS real, override it with your actual public address:
+#export TF_VAR_admin_cidr="YOUR.PUBLIC.IP/32"
+
+
+variable "application_port" {
+  description = "Port exposed by the application instances"
+  type        = number
+  default     = 80
+
+  validation {
+    condition     = var.application_port >= 1 && var.application_port <= 65535
+    error_message = "application_port must be between 1 and 65535"
+  }
+}
+
